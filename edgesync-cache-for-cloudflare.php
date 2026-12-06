@@ -3,7 +3,7 @@
  * Plugin Name:       EdgeSync Cache for Cloudflare
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Modern Cloudflare WordPress edge cache sync: scoped API v4 Bearer token authentication, surgical URL purge on post/product/Elementor/stock updates, live CF-Cache-Status header probe inside wp-admin, WooCommerce cart/login CDN bypass headers & copyable Cloudflare Cache Rule presets.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_CF_VERSION', '2.0.0' );
+define( 'EOSITE_CF_VERSION', '2.1.0' );
 define( 'ESYNC_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_CF_OPT_CFG', 'eosite_cf_edgesync_settings' );
 define( 'EOSITE_CF_OPT_LOG', 'eosite_cf_edgesync_log' );
@@ -275,9 +275,12 @@ function eosite_cf_render_admin_page() {
 		$notice_msg = __( 'Cloudflare EdgeSync settings updated.', 'edgesync-cache-for-cloudflare' );
 	}
 	if ( isset( $_POST['eosite_cf_purge_url'] ) && check_admin_referer( 'eosite_cf_url_nonce' ) ) {
-		$u          = isset( $_POST['single_url'] ) ? esc_url_raw( wp_unslash( $_POST['single_url'] ) ) : home_url( '/' );
-		$res        = eosite_cf_purge_urls( array( $u ), false );
-		$notice_msg = is_wp_error( $res ) ? $res->get_error_message() : __( 'Purged single edge URL cleanly.', 'edgesync-cache-for-cloudflare' );
+		$raw_urls   = isset( $_POST['single_url'] ) ? sanitize_textarea_field( wp_unslash( $_POST['single_url'] ) ) : home_url( '/' );
+		$url_list   = array_values( array_filter( array_map( 'esc_url_raw', preg_split( '/[\r\n,]+/', $raw_urls ) ) ) );
+		$url_list   = array_slice( $url_list ? $url_list : array( home_url( '/' ) ), 0, 30 );
+		$res        = eosite_cf_purge_urls( $url_list, false );
+		/* translators: %d: number of edge URLs purged cleanly via Cloudflare API. */
+		$notice_msg = is_wp_error( $res ) ? $res->get_error_message() : sprintf( __( 'Purged %d edge URL(s) on Cloudflare.', 'edgesync-cache-for-cloudflare' ), count( $url_list ) );
 	}
 	if ( isset( $_POST['esync_probe_url'] ) && check_admin_referer( 'eosite_cf_url_nonce' ) ) {
 		$u   = isset( $_POST['single_url'] ) ? esc_url_raw( wp_unslash( $_POST['single_url'] ) ) : home_url( '/' );
@@ -347,12 +350,12 @@ function eosite_cf_render_admin_page() {
 		</div>
 
 		<div class="es-panel">
-			<h2><?php esc_html_e( 'Live Edge Cache-Status Tester & URL Purge', 'edgesync-cache-for-cloudflare' ); ?></h2>
+			<h2><?php esc_html_e( 'Live Edge Cache-Status Tester & Batch URL Purge (Max 30 URLs)', 'edgesync-cache-for-cloudflare' ); ?></h2>
 			<form method="post" action="" class="es-url-form">
 				<?php wp_nonce_field( 'eosite_cf_url_nonce' ); ?>
-				<input type="url" name="single_url" class="regular-text" value="<?php echo esc_attr( home_url( '/' ) ); ?>" required>
-				<button type="submit" name="esync_probe_url" class="es-btn es-btn-dark"><?php esc_html_e( 'Probe Edge Headers', 'edgesync-cache-for-cloudflare' ); ?></button>
-				<button type="submit" name="eosite_cf_purge_url" class="es-btn es-btn-primary"><?php esc_html_e( 'Purge URL on Cloudflare', 'edgesync-cache-for-cloudflare' ); ?></button>
+				<textarea name="single_url" rows="2" class="regular-text" required><?php echo esc_textarea( home_url( '/' ) ); ?></textarea>
+				<button type="submit" name="esync_probe_url" class="es-btn es-btn-dark"><?php esc_html_e( 'Probe First URL', 'edgesync-cache-for-cloudflare' ); ?></button>
+				<button type="submit" name="eosite_cf_purge_url" class="es-btn es-btn-primary"><?php esc_html_e( 'Purge URL(s) on Cloudflare', 'edgesync-cache-for-cloudflare' ); ?></button>
 			</form>
 			<?php if ( is_array( $probe_data ) ) : ?>
 				<div class="es-probe-grid">
