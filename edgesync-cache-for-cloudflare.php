@@ -3,7 +3,7 @@
  * Plugin Name:       EdgeSync Cache for Cloudflare
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Modern Cloudflare WordPress edge cache sync: scoped API v4 Bearer token authentication, surgical URL purge on post/product/Elementor/stock updates, live CF-Cache-Status header probe inside wp-admin, WooCommerce cart/login CDN bypass headers & copyable Cloudflare Cache Rule presets.
- * Version:           2.1.0
+ * Version:           2.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_CF_VERSION', '2.1.0' );
+define( 'EOSITE_CF_VERSION', '2.2.0' );
 define( 'ESYNC_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_CF_OPT_CFG', 'eosite_cf_edgesync_settings' );
 define( 'EOSITE_CF_OPT_LOG', 'eosite_cf_edgesync_log' );

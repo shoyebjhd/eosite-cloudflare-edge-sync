@@ -4,7 +4,7 @@ Tags: cloudflare, cloudflare cache, page cache, cache purge, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,9 @@ Modern Cloudflare API v4 WordPress edge cache sync: surgical batch URL purges, l
 2. Open **Settings -> EdgeSync Cache** to enter Zone ID + API Token and probe edge headers.
 
 == Changelog ==
+
+= 2.2.0 =
+* Added WP-Admin mobile & tablet responsiveness (`<= 782px`) for URL purge matrix, header diagnostics, and log tables.
 
 = 2.1.0 =
 * Upgraded URL Purge field to support batch purging of up to 30 comma- or newline-separated URLs in one Cloudflare API v4 call.
