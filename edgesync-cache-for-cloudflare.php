@@ -1,17 +1,17 @@
 <?php
 /**
- * Plugin Name:       EOSITE EdgeSync for Cloudflare Cache & APO
+ * Plugin Name:       EdgeSync Cache for Cloudflare
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Modern, lightweight replacement for legacy Cloudflare plugins. Authenticates via scoped Cloudflare API v4 Bearer tokens (or wp-config constant), surgically purges edge URLs on post/product/Elementor/stock updates without wiping your whole CDN cache, emits cache-bypass rules, and adds Admin Bar + WP-CLI purges.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Tested up to:      6.7
  * Requires PHP:      7.4
- * Author:            Abdullah Al Shoyeb (EOSITE)
+ * Author:            Abdullah Al Shoyeb
  * Author URI:        https://eosite.com/about/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       eosite-cloudflare-edge-sync
+ * Text Domain:       edgesync-cache-for-cloudflare
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -30,7 +30,7 @@ add_filter(
 			sprintf(
 				'<a href="%s">%s</a>',
 				esc_url( admin_url( 'options-general.php?page=eosite-cloudflare-edgesync' ) ),
-				esc_html__( 'EdgeSync Settings', 'eosite-cloudflare-edge-sync' )
+				esc_html__( 'EdgeSync Settings', 'edgesync-cache-for-cloudflare' )
 			)
 		);
 		return $links;
@@ -84,7 +84,7 @@ function eosite_cf_purge_urls( $urls = array(), $purge_all = false ) {
 	$token = trim( (string) $cfg['api_token'] );
 
 	if ( '' === $zone || '' === $token ) {
-		return new WP_Error( 'cf_missing_creds', __( 'Cloudflare Zone ID or API Token not configured.', 'eosite-cloudflare-edge-sync' ) );
+		return new WP_Error( 'cf_missing_creds', __( 'Cloudflare Zone ID or API Token not configured.', 'edgesync-cache-for-cloudflare' ) );
 	}
 
 	$payload = $purge_all
@@ -205,7 +205,7 @@ add_action(
 		$bar->add_node(
 			array(
 				'id'    => 'eosite-cf-purge-all',
-				'title' => __( 'Cloudflare: Purge Edge', 'eosite-cloudflare-edge-sync' ),
+				'title' => __( 'Cloudflare: Purge Edge', 'edgesync-cache-for-cloudflare' ),
 				'href'  => wp_nonce_url( admin_url( 'options-general.php?page=eosite-cloudflare-edgesync&eosite_cf_quick_purge=1' ), 'eosite_cf_quick' ),
 			)
 		);
@@ -217,8 +217,8 @@ add_action(
 	'admin_menu',
 	static function () {
 		add_options_page(
-			__( 'EOSITE Cloudflare EdgeSync', 'eosite-cloudflare-edge-sync' ),
-			__( 'EOSITE EdgeSync', 'eosite-cloudflare-edge-sync' ),
+			__( 'EdgeSync Cache for Cloudflare', 'edgesync-cache-for-cloudflare' ),
+			__( 'EdgeSync Cache', 'edgesync-cache-for-cloudflare' ),
 			'manage_options',
 			'eosite-cloudflare-edgesync',
 			'eosite_cf_render_admin_page'
@@ -236,7 +236,7 @@ function eosite_cf_render_admin_page() {
 		if ( is_wp_error( $res ) ) {
 			echo '<div class="notice notice-error"><p>' . esc_html( $res->get_error_message() ) . '</p></div>';
 		} else {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Purged entire Cloudflare edge cache cleanly.', 'eosite-cloudflare-edge-sync' ) . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Purged entire Cloudflare edge cache cleanly.', 'edgesync-cache-for-cloudflare' ) . '</p></div>';
 		}
 	}
 	if ( isset( $_POST['eosite_cf_save'] ) && check_admin_referer( 'eosite_cf_save_nonce' ) ) {
@@ -251,24 +251,24 @@ function eosite_cf_render_admin_page() {
 			),
 			false
 		);
-		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Cloudflare EdgeSync settings updated.', 'eosite-cloudflare-edge-sync' ) . '</p></div>';
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Cloudflare EdgeSync settings updated.', 'edgesync-cache-for-cloudflare' ) . '</p></div>';
 	}
 	if ( isset( $_POST['eosite_cf_purge_url'] ) && check_admin_referer( 'eosite_cf_url_nonce' ) ) {
 		$u   = isset( $_POST['single_url'] ) ? esc_url_raw( wp_unslash( $_POST['single_url'] ) ) : home_url( '/' );
 		$res = eosite_cf_purge_urls( array( $u ), false );
 		echo is_wp_error( $res )
 			? '<div class="notice notice-error"><p>' . esc_html( $res->get_error_message() ) . '</p></div>'
-			: '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Purged single edge URL cleanly.', 'eosite-cloudflare-edge-sync' ) . '</p></div>';
+			: '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Purged single edge URL cleanly.', 'edgesync-cache-for-cloudflare' ) . '</p></div>';
 	}
 
 	$cfg = eosite_cf_get_settings();
 	$log = get_option( EOSITE_CF_OPT_LOG, array() );
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'EOSITE EdgeSync — Cloudflare Surgical Cache & APO Sync', 'eosite-cloudflare-edge-sync' ); ?></h1>
+		<h1><?php esc_html_e( 'EdgeSync Cache - Cloudflare Surgical Cache & APO Sync', 'edgesync-cache-for-cloudflare' ); ?></h1>
 		<p>
-			<?php esc_html_e( 'Supports scoped Cloudflare API Tokens (Cache Purge scope) via wp-config constants (EOSITE_CF_ZONE_ID / EOSITE_CF_API_TOKEN) or non-autoloaded option.', 'eosite-cloudflare-edge-sync' ); ?>
-			<a href="https://eosite.com/tools/speed-audit/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Verify Edge Headers & TTFB ->', 'eosite-cloudflare-edge-sync' ); ?></a>
+			<?php esc_html_e( 'Supports scoped Cloudflare API Tokens (Cache Purge scope) via wp-config constants (EOSITE_CF_ZONE_ID / EOSITE_CF_API_TOKEN) or non-autoloaded option.', 'edgesync-cache-for-cloudflare' ); ?>
+			<a href="https://eosite.com/tools/speed-audit/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Verify Edge Headers & TTFB ->', 'edgesync-cache-for-cloudflare' ); ?></a>
 		</p>
 
 		<div class="card" style="max-width:840px;padding:16px 20px;margin-bottom:20px;">
@@ -276,41 +276,41 @@ function eosite_cf_render_admin_page() {
 				<?php wp_nonce_field( 'eosite_cf_save_nonce' ); ?>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="zone_id"><?php esc_html_e( 'Cloudflare Zone ID', 'eosite-cloudflare-edge-sync' ); ?></label></th>
+						<th scope="row"><label for="zone_id"><?php esc_html_e( 'Cloudflare Zone ID', 'edgesync-cache-for-cloudflare' ); ?></label></th>
 						<td><input type="text" id="zone_id" name="zone_id" class="regular-text" value="<?php echo esc_attr( (string) $cfg['zone_id'] ); ?>"></td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="api_token"><?php esc_html_e( 'Scoped API Bearer Token', 'eosite-cloudflare-edge-sync' ); ?></label></th>
+						<th scope="row"><label for="api_token"><?php esc_html_e( 'Scoped API Bearer Token', 'edgesync-cache-for-cloudflare' ); ?></label></th>
 						<td><input type="password" id="api_token" name="api_token" class="regular-text" value="<?php echo esc_attr( (string) $cfg['api_token'] ); ?>"></td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Automatic Sync', 'eosite-cloudflare-edge-sync' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Automatic Sync', 'edgesync-cache-for-cloudflare' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="auto_purge_post" value="1" <?php checked( 1, (int) $cfg['auto_purge_post'] ); ?>> <?php esc_html_e( 'Purge URL + homepage on post update or Elementor CSS clear', 'eosite-cloudflare-edge-sync' ); ?></label><br>
-							<label><input type="checkbox" name="auto_purge_woo" value="1" <?php checked( 1, (int) $cfg['auto_purge_woo'] ); ?>> <?php esc_html_e( 'Purge WooCommerce product URL on stock status change', 'eosite-cloudflare-edge-sync' ); ?></label><br>
-							<label><input type="checkbox" name="emit_cdn_headers" value="1" <?php checked( 1, (int) $cfg['emit_cdn_headers'] ); ?>> <?php esc_html_e( 'Emit CDN-Cache-Control & cart/session bypass headers', 'eosite-cloudflare-edge-sync' ); ?></label>
+							<label><input type="checkbox" name="auto_purge_post" value="1" <?php checked( 1, (int) $cfg['auto_purge_post'] ); ?>> <?php esc_html_e( 'Purge URL + homepage on post update or Elementor CSS clear', 'edgesync-cache-for-cloudflare' ); ?></label><br>
+							<label><input type="checkbox" name="auto_purge_woo" value="1" <?php checked( 1, (int) $cfg['auto_purge_woo'] ); ?>> <?php esc_html_e( 'Purge WooCommerce product URL on stock status change', 'edgesync-cache-for-cloudflare' ); ?></label><br>
+							<label><input type="checkbox" name="emit_cdn_headers" value="1" <?php checked( 1, (int) $cfg['emit_cdn_headers'] ); ?>> <?php esc_html_e( 'Emit CDN-Cache-Control & cart/session bypass headers', 'edgesync-cache-for-cloudflare' ); ?></label>
 						</td>
 					</tr>
 				</table>
-				<?php submit_button( __( 'Save EdgeSync Settings', 'eosite-cloudflare-edge-sync' ), 'primary', 'eosite_cf_save' ); ?>
+				<?php submit_button( __( 'Save EdgeSync Settings', 'edgesync-cache-for-cloudflare' ), 'primary', 'eosite_cf_save' ); ?>
 			</form>
 		</div>
 
 		<div class="card" style="max-width:840px;padding:16px 20px;margin-bottom:20px;">
-			<h2><?php esc_html_e( 'Manual URL Purge', 'eosite-cloudflare-edge-sync' ); ?></h2>
+			<h2><?php esc_html_e( 'Manual URL Purge', 'edgesync-cache-for-cloudflare' ); ?></h2>
 			<form method="post" action="" style="display:flex;gap:8px;">
 				<?php wp_nonce_field( 'eosite_cf_url_nonce' ); ?>
 				<input type="url" name="single_url" class="regular-text" value="<?php echo esc_attr( home_url( '/' ) ); ?>" required>
-				<button type="submit" name="eosite_cf_purge_url" class="button button-secondary"><?php esc_html_e( 'Purge Single URL', 'eosite-cloudflare-edge-sync' ); ?></button>
+				<button type="submit" name="eosite_cf_purge_url" class="button button-secondary"><?php esc_html_e( 'Purge Single URL', 'edgesync-cache-for-cloudflare' ); ?></button>
 			</form>
 		</div>
 
-		<h2><?php esc_html_e( 'Recent Cloudflare Purge Events', 'eosite-cloudflare-edge-sync' ); ?></h2>
+		<h2><?php esc_html_e( 'Recent Cloudflare Purge Events', 'edgesync-cache-for-cloudflare' ); ?></h2>
 		<table class="widefat striped" style="max-width:840px;">
 			<thead><tr><th>Time</th><th>Event</th></tr></thead>
 			<tbody>
 				<?php if ( empty( $log ) ) : ?>
-					<tr><td colspan="2"><?php esc_html_e( 'No purge events recorded yet.', 'eosite-cloudflare-edge-sync' ); ?></td></tr>
+					<tr><td colspan="2"><?php esc_html_e( 'No purge events recorded yet.', 'edgesync-cache-for-cloudflare' ); ?></td></tr>
 				<?php else : ?>
 					<?php foreach ( $log as $row ) : ?>
 						<tr><td><?php echo esc_html( (string) ( $row['ts'] ?? '' ) ); ?></td><td><?php echo esc_html( (string) ( $row['detail'] ?? '' ) ); ?></td></tr>
@@ -338,3 +338,4 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		}
 	);
 }
+
