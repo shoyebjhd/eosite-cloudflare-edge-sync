@@ -3,7 +3,7 @@
  * Plugin Name:       EdgeSync Cache for Cloudflare
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Modern Cloudflare WordPress edge cache sync: scoped API v4 Bearer token authentication, surgical URL purge on post/product/Elementor/stock updates, live CF-Cache-Status header probe inside wp-admin, WooCommerce cart/login CDN bypass headers & copyable Cloudflare Cache Rule presets.
- * Version:           2.3.0
+ * Version:           2.3.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_CF_VERSION', '2.3.0' );
+define( 'EOSITE_CF_VERSION', '2.3.1' );
 define( 'ESYNC_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_CF_OPT_CFG', 'eosite_cf_edgesync_settings' );
 define( 'EOSITE_CF_OPT_LOG', 'eosite_cf_edgesync_log' );
@@ -295,7 +295,7 @@ function eosite_cf_render_admin_page() {
 	if ( isset( $_POST['esync_probe_url'] ) && check_admin_referer( 'eosite_cf_url_nonce' ) ) {
 		$u   = isset( $_POST['single_url'] ) ? esc_url_raw( wp_unslash( $_POST['single_url'] ) ) : home_url( '/' );
 		$t0  = microtime( true );
-		$rsp = wp_remote_head( $u, array( 'timeout' => 8, 'redirection' => 2 ) );
+		$rsp = wp_http_validate_url( $u ) ? wp_safe_remote_head( $u, array( 'timeout' => 8, 'redirection' => 2 ) ) : new WP_Error( 'invalid_url', __( 'Blocked invalid or internal target URL.', 'edgesync-cache-for-cloudflare' ) );
 		$ms  = (int) round( ( microtime( true ) - $t0 ) * 1000 );
 		if ( ! is_wp_error( $rsp ) ) {
 			$probe_data = array(

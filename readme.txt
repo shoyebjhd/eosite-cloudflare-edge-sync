@@ -4,7 +4,7 @@ Tags: cloudflare, cloudflare cache, page cache, cache purge, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,9 @@ Modern Cloudflare API v4 WordPress edge cache sync: surgical batch URL purges, l
 2. Open **Settings -> EdgeSync Cache** to enter Zone ID + API Token and probe edge headers.
 
 == Changelog ==
+
+= 2.3.1 =
+* Enforced wp_safe_remote_head and wp_http_validate_url on live edge header diagnostics.
 
 = 2.3.0 =
 * Added automatic homepage edge cache purge on WordPress navigation menu updates (wp_update_nav_menu).
