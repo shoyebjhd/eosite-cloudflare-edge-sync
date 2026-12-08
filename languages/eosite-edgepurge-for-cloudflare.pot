@@ -1,0 +1,378 @@
+# Copyright (C) 2026 Abdullah Al Shoyeb
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: EOSITE EdgePurge Cache for Cloudflare 2.5.0\n"
+"Report-Msgid-Bugs-To: https://eosite.com/open-source/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: eosite-edgepurge-for-cloudflare\n"
+
+#: includes/class-eosite-ecfp-admin.php:31
+msgid "EOSITE EdgePurge CF"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:32 includes/class-eosite-ecfp-client.php:744
+msgid "EdgePurge CF"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:47
+msgid "Open Studio"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:70
+msgid "EdgePurge settings saved."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:71
+msgid "Verifying API token & zone..."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:72
+msgid "Sending purge request to Cloudflare..."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:73
+msgid "Probing homepage edge headers..."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:74
+msgid "Purge the entire Cloudflare zone cache now?"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:75
+msgid "Cloudflare Cache Rule expression copied."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:76
+msgid "Request failed. Verify credentials and retry."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:103
+msgid "EOSITE EDGE CACHE STUDIO"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:106
+msgid "EOSITE EdgePurge Cache for Cloudflare"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:107
+msgid "Zero-blocking async Cloudflare URL cache invalidation, masked API token security, smart CDN-Cache-Control headers, and live CF-Cache-Status diagnostics."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:110
+msgid "Probe Edge Headers"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:111
+msgid "Purge Everything"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:119
+msgid "Connect Scoped Cloudflare Token"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:120
+msgid "Enter Zone ID & Cache Purge token (or define wp-config.php constants)."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:126
+msgid "Verify Zone Access"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:127
+msgid "Run live API v4 verification to confirm token scope."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:133
+msgid "Enable Edge Headers & Bypass Rules"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:134
+msgid "Send CDN-Cache-Control and paste the WooCommerce bypass rule."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:141
+msgid "Connection State"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:143
+msgid "Verified"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:143
+msgid "Configured"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:143
+msgid "Pending"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:149
+msgid "Run Verify Token to inspect zone"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:154
+msgid "Async Purge Queue"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:156
+msgid "Full Zone"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:158
+msgid "Non-blocking WP-Cron URL batches (30/req)"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:161
+msgid "Edge HTML TTL"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:167
+msgid "stale-while-revalidate: %ds"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:174
+msgid "Recent Purges Logged"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:176
+msgid "Ring-buffered (last 40 API events)"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:181
+msgid "Credentials & Auto-Purge"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:182
+msgid "Manual Purge & Live Probe"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:183
+msgid "Edge Headers & Bypass Rule"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:184
+msgid "Audit Log"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:191
+msgid "Cloudflare Zone & Scoped API Token"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:192
+msgid "Verify Token"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:194
+msgid "API tokens are never echoed back into HTML source. For maximum hardening, define EOSITE_ECFP_ZONE_ID and EOSITE_ECFP_API_TOKEN in wp-config.php."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:198
+msgid "Cloudflare Zone ID"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:200 includes/class-eosite-ecfp-admin.php:209
+msgid "Locked in wp-config.php"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:207
+msgid "Scoped API Token (Zone -> Cache Purge)"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:211
+msgid "Saved (Masked)"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:214
+msgid "•••••••••••• (Leave blank to keep existing token)"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:214
+msgid "Paste scoped Cloudflare API Token"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:217
+msgid "Save Settings"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:219
+msgid "Clear Saved Token"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:228
+msgid "Non-Blocking Async Auto-Purge Triggers"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:229
+msgid "Flush Queue Now"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:231
+msgid "Content updates enqueue URLs into a deduplicated WP-Cron queue so post saves and WooCommerce orders never block waiting on external HTTP calls."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:235
+msgid "Posts, Pages & Approved Comments"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:235
+msgid "Queues post permalink, homepage, blog archive, and up to 4 categories."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:239
+msgid "WooCommerce Product & Stock Updates"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:239
+msgid "Queues product URL, shop archive, and homepage without delaying checkout."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:243
+msgid "Navigation Menu Changes"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:243
+msgid "Queues a background zone purge whenever a menu is saved."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:247
+msgid "Page Builder CSS Cache Flush"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:247
+msgid "Hooks elementor/core/files/clear_cache asynchronously."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:258
+msgid "Manual URL Batch Purge (Up to 30 URLs)"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:262
+msgid "Target URLs (one absolute URL per line)"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:265
+msgid "Purge Listed URLs Now"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:271
+msgid "Live CF-Cache-Status & Edge Header Probe"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:272
+msgid "Run Probe"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:274
+msgid "Fetches your homepage as an anonymous visitor to verify Cloudflare proxy headers (CF-Cache-Status, CF-RAY, CDN-Cache-Control)."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:275
+msgid "Click \"Run Probe\" to inspect live response headers."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:284
+msgid "Smart CDN-Cache-Control Policy"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:289
+msgid "Emit CDN-Cache-Control & Cloudflare-CDN-Cache-Control Headers"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:292
+msgid "Edge Cache Max-Age TTL (seconds, 60–2592000)"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:296
+msgid "Stale-While-Revalidate Window (seconds, 0–86400)"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:300
+msgid "Always Also Purge URLs (included with every post/product update)"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:303
+msgid "Save Header Policy"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:309
+msgid "Cloudflare Cache Rule Bypass Expression"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:310
+msgid "Copy Expression"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:312
+msgid "Paste this into Cloudflare Dashboard -> Caching -> Cache Rules (Action: Bypass Cache) so logged-in editors and WooCommerce shoppers never receive stale HTML."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:321
+msgid "Purge Activity Audit Log"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:327
+msgid "UTC Timestamp"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:328
+msgid "Scope"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:329
+msgid "Trigger"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:330
+msgid "Status"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:331
+msgid "Detail"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:336
+msgid "No Cloudflare purge events recorded yet."
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:345
+msgid "OK"
+msgstr ""
+
+#: includes/class-eosite-ecfp-admin.php:345
+msgid "FAIL"
+msgstr ""
+
+#: includes/class-eosite-ecfp-client.php:337
+msgid "Purge queue was already empty."
+msgstr ""
+
+#: includes/class-eosite-ecfp-client.php:383
+msgid "Cloudflare API Token is not configured."
+msgstr ""
+
+#: includes/class-eosite-ecfp-client.php:415
+msgid "Cloudflare request succeeded."
+msgstr ""
+
+#: includes/class-eosite-ecfp-client.php:421
+msgid "Cloudflare returned HTTP %d."
+msgstr ""
+
+#: includes/class-eosite-ecfp-client.php:443
+msgid "Zone ID is required before testing connection."
+msgstr ""
+
+#: includes/class-eosite-ecfp-client.php:459
+msgid "API token verified and zone access confirmed."
+msgstr ""
+
+#: includes/class-eosite-ecfp-client.php:491
+msgid "Zone ID and at least one valid URL are required."
+msgstr ""
+
+#: includes/class-eosite-ecfp-client.php:511
+msgid "Cloudflare Zone ID is not configured."
+msgstr ""
