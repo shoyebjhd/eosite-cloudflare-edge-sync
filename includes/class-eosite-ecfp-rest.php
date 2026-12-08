@@ -90,6 +90,26 @@ class Eosite_Ecfp_Rest {
 				'permission_callback' => array( __CLASS__, 'can_manage' ),
 			)
 		);
+
+		register_rest_route(
+			'eosite-ecfp/v1',
+			'/export-settings',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'export_settings' ),
+				'permission_callback' => array( __CLASS__, 'can_manage' ),
+			)
+		);
+
+		register_rest_route(
+			'eosite-ecfp/v1',
+			'/import-settings',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( __CLASS__, 'import_settings' ),
+				'permission_callback' => array( __CLASS__, 'can_manage' ),
+			)
+		);
 	}
 
 	/**
@@ -103,6 +123,7 @@ class Eosite_Ecfp_Rest {
 				'settings' => Eosite_Ecfp_Client::get_public_settings(),
 				'queue'    => get_option( EOSITE_ECFP_OPT_QUEUE, array() ),
 				'log'      => get_option( EOSITE_ECFP_OPT_LOG, array() ),
+				'history'  => Eosite_Ecfp_Client::get_purge_history(),
 			)
 		);
 	}
@@ -156,7 +177,8 @@ class Eosite_Ecfp_Rest {
 			$res  = Eosite_Ecfp_Client::purge_urls_now( $urls, 'studio_manual_urls' );
 		}
 
-		$res['log'] = get_option( EOSITE_ECFP_OPT_LOG, array() );
+		$res['log']     = get_option( EOSITE_ECFP_OPT_LOG, array() );
+		$res['history'] = Eosite_Ecfp_Client::get_purge_history();
 		return rest_ensure_response( $res );
 	}
 
@@ -166,8 +188,9 @@ class Eosite_Ecfp_Rest {
 	 * @return WP_REST_Response
 	 */
 	public static function flush_queue() {
-		$res        = Eosite_Ecfp_Client::process_purge_queue();
-		$res['log'] = get_option( EOSITE_ECFP_OPT_LOG, array() );
+		$res            = Eosite_Ecfp_Client::process_purge_queue();
+		$res['log']     = get_option( EOSITE_ECFP_OPT_LOG, array() );
+		$res['history'] = Eosite_Ecfp_Client::get_purge_history();
 		return rest_ensure_response( $res );
 	}
 
@@ -178,5 +201,48 @@ class Eosite_Ecfp_Rest {
 	 */
 	public static function probe_headers() {
 		return rest_ensure_response( Eosite_Ecfp_Client::probe_live_headers() );
+	}
+
+	/**
+	 * GET /export-settings (strictly omits raw api_token).
+	 *
+	 * @return WP_REST_Response
+	 */
+	public static function export_settings() {
+		return rest_ensure_response( Eosite_Ecfp_Client::get_exportable_settings() );
+	}
+
+	/**
+	 * POST /import-settings
+	 *
+	 * @param WP_REST_Request $request Incoming request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public static function import_settings( WP_REST_Request $request ) {
+		$params  = $request->get_json_params();
+		$payload = isset( $params['payload'] ) && is_string( $params['payload'] )
+			? json_decode( $params['payload'], true )
+			: $params;
+
+		if ( ! is_array( $payload ) || empty( $payload ) ) {
+			return new WP_Error( 'eosite_ecfp_bad_json', __( 'Invalid EdgePurge settings JSON payload.', 'eosite-edgepurge-for-cloudflare' ), array( 'status' => 400 ) );
+		}
+		if ( isset( $payload['plugin'] ) && 'eosite-edgepurge-for-cloudflare' !== (string) $payload['plugin'] ) {
+			return new WP_Error( 'eosite_ecfp_wrong_plugin', __( 'Settings JSON belongs to a different plugin.', 'eosite-edgepurge-for-cloudflare' ), array( 'status' => 400 ) );
+		}
+
+		$incoming = isset( $payload['settings'] ) && is_array( $payload['settings'] ) ? $payload['settings'] : $payload;
+		unset( $incoming['api_token'], $incoming['clear_token'], $incoming['last_verify'] );
+
+		$clean = Eosite_Ecfp_Client::sanitize_settings( $incoming );
+		update_option( EOSITE_ECFP_OPT_CFG, $clean, false );
+
+		return rest_ensure_response(
+			array(
+				'imported' => true,
+				'settings' => Eosite_Ecfp_Client::get_public_settings(),
+				'message'  => __( 'EdgePurge settings imported (existing API token preserved).', 'eosite-edgepurge-for-cloudflare' ),
+			)
+		);
 	}
 }

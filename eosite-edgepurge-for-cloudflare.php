@@ -3,7 +3,7 @@
  * Plugin Name:       EOSITE EdgePurge Cache for Cloudflare
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Non-blocking Cloudflare edge cache purge engine with async WP-Cron URL batching, masked API token storage, live token & CF-Cache-Status header diagnostics, smart CDN-Cache-Control headers, WooCommerce/logged-in bypass rules, and WP-CLI support.
- * Version:           2.5.0
+ * Version:           2.6.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -18,13 +18,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_ECFP_VERSION', '2.5.0' );
+define( 'EOSITE_ECFP_VERSION', '2.6.0' );
 define( 'EOSITE_ECFP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EOSITE_ECFP_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_ECFP_BASENAME', plugin_basename( __FILE__ ) );
 define( 'EOSITE_ECFP_OPT_CFG', 'eosite_ecfp_settings' );
 define( 'EOSITE_ECFP_OPT_QUEUE', 'eosite_ecfp_purge_queue' );
 define( 'EOSITE_ECFP_OPT_LOG', 'eosite_ecfp_purge_log' );
+define( 'EOSITE_ECFP_OPT_HISTORY', 'eosite_ecfp_purge_history' );
 
 require_once EOSITE_ECFP_PATH . 'includes/class-eosite-ecfp-client.php';
 require_once EOSITE_ECFP_PATH . 'includes/class-eosite-ecfp-rest.php';

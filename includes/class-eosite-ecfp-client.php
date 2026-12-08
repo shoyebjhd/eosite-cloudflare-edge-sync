@@ -32,6 +32,7 @@ class Eosite_Ecfp_Client {
 			'auto_purge_woo'     => true,
 			'auto_purge_menus'   => true,
 			'auto_purge_builder' => true,
+			'purge_on_upgrader'  => false,
 			'emit_cdn_headers'   => true,
 			'edge_ttl'           => 3600,
 			'swr_ttl'            => 600,
@@ -110,6 +111,7 @@ class Eosite_Ecfp_Client {
 			'auto_purge_woo'     => ! empty( $cfg['auto_purge_woo'] ),
 			'auto_purge_menus'   => ! empty( $cfg['auto_purge_menus'] ),
 			'auto_purge_builder' => ! empty( $cfg['auto_purge_builder'] ),
+			'purge_on_upgrader'  => ! empty( $cfg['purge_on_upgrader'] ),
 			'emit_cdn_headers'   => ! empty( $cfg['emit_cdn_headers'] ),
 			'edge_ttl'           => max( 60, min( 2592000, absint( $cfg['edge_ttl'] ) ) ),
 			'swr_ttl'            => max( 0, min( 86400, absint( $cfg['swr_ttl'] ) ) ),
@@ -142,7 +144,7 @@ class Eosite_Ecfp_Client {
 			}
 		}
 
-		foreach ( array( 'auto_purge_posts', 'auto_purge_woo', 'auto_purge_menus', 'auto_purge_builder', 'emit_cdn_headers' ) as $k ) {
+		foreach ( array( 'auto_purge_posts', 'auto_purge_woo', 'auto_purge_menus', 'auto_purge_builder', 'purge_on_upgrader', 'emit_cdn_headers' ) as $k ) {
 			if ( array_key_exists( $k, $in ) ) {
 				$out[ $k ] = ! empty( $in[ $k ] );
 			}
@@ -197,6 +199,9 @@ class Eosite_Ecfp_Client {
 		}
 		if ( ! empty( $cfg['auto_purge_builder'] ) ) {
 			add_action( 'elementor/core/files/clear_cache', array( __CLASS__, 'on_builder_clear_cache' ) );
+		}
+		if ( ! empty( $cfg['purge_on_upgrader'] ) ) {
+			add_action( 'upgrader_process_complete', array( __CLASS__, 'on_upgrader_complete' ), 10, 2 );
 		}
 		if ( ! empty( $cfg['emit_cdn_headers'] ) ) {
 			add_action( 'send_headers', array( __CLASS__, 'send_cdn_cache_headers' ) );
@@ -493,7 +498,7 @@ class Eosite_Ecfp_Client {
 		}
 
 		$res = self::api_request( 'zones/' . rawurlencode( $zone ) . '/purge_cache', 'POST', array( 'files' => $clean ) );
-		self::append_log( 'urls', $reason, count( $clean ), ! empty( $res['ok'] ), (string) $res['message'] );
+		self::append_log( 'urls', $reason, count( $clean ), ! empty( $res['ok'] ), (string) $res['message'], $clean );
 		return $res;
 	}
 
@@ -513,7 +518,7 @@ class Eosite_Ecfp_Client {
 		}
 
 		$res = self::api_request( 'zones/' . rawurlencode( $zone ) . '/purge_cache', 'POST', array( 'purge_everything' => true ) );
-		self::append_log( 'all', $reason, 0, ! empty( $res['ok'] ), (string) $res['message'] );
+		self::append_log( 'all', $reason, 0, ! empty( $res['ok'] ), (string) $res['message'], array( home_url( '/*' ) ) );
 		return $res;
 	}
 
@@ -589,31 +594,98 @@ class Eosite_Ecfp_Client {
 	}
 
 	/**
-	 * Append an entry to the ring-buffered purge audit log (capped at 40 entries).
+	 * Append an entry to the ring-buffered purge audit log and 25-entry history ring.
 	 *
-	 * @param string $scope   urls or all.
-	 * @param string $reason  Trigger name.
-	 * @param int    $count   URL count.
-	 * @param bool   $ok      Success flag.
-	 * @param string $message Summary message.
+	 * @param string             $scope       urls or all.
+	 * @param string             $reason      Trigger name.
+	 * @param int                $count       URL count.
+	 * @param bool               $ok          Success flag.
+	 * @param string             $message     Summary message.
+	 * @param array<int, string> $sample_urls Sample URLs purged.
 	 */
-	public static function append_log( $scope, $reason, $count, $ok, $message ) {
+	public static function append_log( $scope, $reason, $count, $ok, $message, $sample_urls = array() ) {
 		$log = get_option( EOSITE_ECFP_OPT_LOG, array() );
 		if ( ! is_array( $log ) ) {
 			$log = array();
 		}
+		$clean_reason = sanitize_text_field( (string) $reason );
+		$clean_count  = absint( $count );
+		$clean_ok     = (bool) $ok;
+		$now_utc      = gmdate( 'Y-m-d H:i:s' );
+
 		array_unshift(
 			$log,
 			array(
-				'time'    => gmdate( 'Y-m-d H:i:s' ),
+				'time'    => $now_utc,
 				'scope'   => sanitize_key( (string) $scope ),
-				'reason'  => sanitize_text_field( (string) $reason ),
-				'count'   => absint( $count ),
-				'ok'      => (bool) $ok,
+				'reason'  => $clean_reason,
+				'count'   => $clean_count,
+				'ok'      => $clean_ok,
 				'message' => sanitize_text_field( (string) $message ),
 			)
 		);
 		update_option( EOSITE_ECFP_OPT_LOG, array_slice( $log, 0, 40 ), false );
+
+		$history = get_option( EOSITE_ECFP_OPT_HISTORY, array() );
+		if ( ! is_array( $history ) ) {
+			$history = array();
+		}
+		$samples = array();
+		foreach ( array_slice( (array) $sample_urls, 0, 5 ) as $u ) {
+			$su = esc_url_raw( (string) $u );
+			if ( '' !== $su ) {
+				$samples[] = $su;
+			}
+		}
+		array_unshift(
+			$history,
+			array(
+				'ts'          => gmdate( 'c' ),
+				'reason'      => $clean_reason,
+				'url_count'   => $clean_count,
+				'ok'          => $clean_ok,
+				'sample_urls' => $samples,
+			)
+		);
+		update_option( EOSITE_ECFP_OPT_HISTORY, array_slice( $history, 0, 25 ), false );
+	}
+
+	/**
+	 * Retrieve the 25-entry non-autoloaded purge audit history ring.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function get_purge_history() {
+		$history = get_option( EOSITE_ECFP_OPT_HISTORY, array() );
+		return is_array( $history ) ? array_slice( $history, 0, 25 ) : array();
+	}
+
+	/**
+	 * Build a strictly credential-safe settings export payload (omitting raw api_token).
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function get_exportable_settings() {
+		$cfg = self::get_settings();
+		unset( $cfg['api_token'], $cfg['last_verify'] );
+		return array(
+			'plugin'         => 'eosite-edgepurge-for-cloudflare',
+			'version'        => EOSITE_ECFP_VERSION,
+			'exported_at'    => gmdate( 'c' ),
+			'token_redacted' => true,
+			'settings'       => array(
+				'zone_id'            => preg_replace( '/[^a-f0-9]/i', '', trim( (string) ( $cfg['zone_id'] ?? '' ) ) ),
+				'auto_purge_posts'   => ! empty( $cfg['auto_purge_posts'] ),
+				'auto_purge_woo'     => ! empty( $cfg['auto_purge_woo'] ),
+				'auto_purge_menus'   => ! empty( $cfg['auto_purge_menus'] ),
+				'auto_purge_builder' => ! empty( $cfg['auto_purge_builder'] ),
+				'purge_on_upgrader'  => ! empty( $cfg['purge_on_upgrader'] ),
+				'emit_cdn_headers'   => ! empty( $cfg['emit_cdn_headers'] ),
+				'edge_ttl'           => max( 60, min( 2592000, absint( $cfg['edge_ttl'] ?? 3600 ) ) ),
+				'swr_ttl'            => max( 0, min( 86400, absint( $cfg['swr_ttl'] ?? 600 ) ) ),
+				'extra_purge_urls'   => is_array( $cfg['extra_purge_urls'] ?? null ) ? array_values( $cfg['extra_purge_urls'] ) : array(),
+			),
+		);
 	}
 
 	/**
@@ -727,6 +799,24 @@ class Eosite_Ecfp_Client {
 	 */
 	public static function on_builder_clear_cache() {
 		self::queue_purge( array(), 'elementor_clear_cache', true );
+	}
+
+	/**
+	 * Queue homepage/root cache purge after plugin or theme updates complete.
+	 *
+	 * @param WP_Upgrader          $upgrader   Upgrader instance.
+	 * @param array<string, mixed> $hook_extra Upgrade metadata.
+	 */
+	public static function on_upgrader_complete( $upgrader, $hook_extra ) {
+		unset( $upgrader );
+		if ( ! is_array( $hook_extra ) ) {
+			return;
+		}
+		$type = isset( $hook_extra['type'] ) ? sanitize_key( (string) $hook_extra['type'] ) : '';
+		if ( ! in_array( $type, array( 'plugin', 'theme' ), true ) ) {
+			return;
+		}
+		self::queue_purge( array( home_url( '/' ) ), 'upgrader:' . $type, false );
 	}
 
 	/**

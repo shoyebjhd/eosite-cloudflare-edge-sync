@@ -246,6 +246,10 @@ class Eosite_Ecfp_Admin {
 								<input type="checkbox" data-ecfp-bool="auto_purge_builder" <?php checked( ! empty( $pub['auto_purge_builder'] ) ); ?>>
 								<span><strong><?php esc_html_e( 'Page Builder CSS Cache Flush', 'eosite-edgepurge-for-cloudflare' ); ?></strong><small><?php esc_html_e( 'Hooks elementor/core/files/clear_cache asynchronously.', 'eosite-edgepurge-for-cloudflare' ); ?></small></span>
 							</label>
+							<label class="eosite-ecfp-toggle-row">
+								<input type="checkbox" data-ecfp-bool="purge_on_upgrader" <?php checked( ! empty( $pub['purge_on_upgrader'] ) ); ?>>
+								<span><strong><?php esc_html_e( 'Auto-Purge on Theme & Plugin Updates', 'eosite-edgepurge-for-cloudflare' ); ?></strong><small><?php esc_html_e( 'Queues homepage & core endpoints via upgrader_process_complete.', 'eosite-edgepurge-for-cloudflare' ); ?></small></span>
+							</label>
 						</div>
 					</div>
 				</div>
@@ -311,6 +315,14 @@ class Eosite_Ecfp_Admin {
 						</div>
 						<p class="eosite-ecfp-muted"><?php esc_html_e( 'Paste this into Cloudflare Dashboard -> Caching -> Cache Rules (Action: Bypass Cache) so logged-in editors and WooCommerce shoppers never receive stale HTML.', 'eosite-edgepurge-for-cloudflare' ); ?></p>
 						<pre class="eosite-ecfp-code-pre" id="eosite-ecfp-bypass-expr"><?php echo esc_html( $bypass_expr ); ?></pre>
+						<div class="eosite-ecfp-panel-head" style="margin-top:16px;">
+							<h2><?php esc_html_e( 'Agency Settings Blueprint (JSON)', 'eosite-edgepurge-for-cloudflare' ); ?></h2>
+							<button type="button" class="eosite-ecfp-btn-sm" id="eosite-ecfp-export-json"><?php esc_html_e( 'Export Safe JSON', 'eosite-edgepurge-for-cloudflare' ); ?></button>
+						</div>
+						<div class="eosite-ecfp-form">
+							<textarea rows="3" id="eosite-ecfp-import-textarea" placeholder="<?php esc_attr_e( 'Paste EdgePurge settings JSON here to import (existing API token is never overwritten)...', 'eosite-edgepurge-for-cloudflare' ); ?>"></textarea>
+							<button type="button" class="eosite-ecfp-btn-sm" id="eosite-ecfp-import-json"><?php esc_html_e( 'Import Settings JSON', 'eosite-edgepurge-for-cloudflare' ); ?></button>
+						</div>
 					</div>
 				</div>
 			</section>

@@ -13,3 +13,4 @@ wp_clear_scheduled_hook( 'eosite_ecfp_flush_queue' );
 delete_option( 'eosite_ecfp_settings' );
 delete_option( 'eosite_ecfp_purge_queue' );
 delete_option( 'eosite_ecfp_purge_log' );
+delete_option( 'eosite_ecfp_purge_history' );

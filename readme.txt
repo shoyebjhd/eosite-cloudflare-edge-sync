@@ -4,7 +4,7 @@ Tags: cloudflare, edge cache, cache purge, cdn-cache-control, performance
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,11 @@ Uninstalling EdgePurge removes all `eosite_ecfp_*` options and unschedules `eosi
 
 == Changelog ==
 
+= 2.6.0 =
+* Added **25-Entry Purge Audit History Ring** (`eosite_ecfp_purge_history`) tracking timestamp, trigger reason, URL count, and sample paths cleanly.
+* Added **Auto-Purge on Theme & Plugin Updates** (`upgrader_process_complete`) toggle so deployments invalidate Cloudflare edge caches automatically.
+* Added safe **Settings JSON Blueprint Export/Import** REST endpoints (`/export-settings`, `/import-settings`) and Studio UI controls strictly omitting API tokens.
+
 = 2.5.0 =
 * Expanded WordPress.org SEO documentation, Cloudflare Cache Rule deployment guidance, WP-CLI automation reference, and FAQs.
 * Verified full WordPress 7.1 and PHP 8.3 compatibility with zero Plugin Check errors or warnings.
@@ -106,6 +111,9 @@ Uninstalling EdgePurge removes all `eosite_ecfp_*` options and unschedules `eosi
 * Added `CDN-Cache-Control` header output, purge audit log, and `wp-config.php` constant support.
 
 == Upgrade Notice ==
+
+= 2.6.0 =
+Adds automatic Cloudflare edge purge on WordPress theme/plugin upgrades, a 25-entry purge URL history log, and token-safe Settings JSON Export/Import.
 
 = 2.5.0 =
 Documentation and compatibility release confirming full WordPress 7.1 and PHP 8.3 support with zero Plugin Check warnings.

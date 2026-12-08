@@ -3,20 +3,21 @@
 ![WordPress 6.2–7.1](https://img.shields.io/badge/WordPress-6.2%E2%80%937.1-21759b?style=flat-square)
 ![PHP 7.4–8.3](https://img.shields.io/badge/PHP-7.4%E2%80%938.3-777bb4?style=flat-square)
 ![License GPLv2+](https://img.shields.io/badge/License-GPLv2%2B-10b981?style=flat-square)
-![Release v2.5.0](https://img.shields.io/badge/Release-v2.5.0-6366f1?style=flat-square)
+![Release v2.6.0](https://img.shields.io/badge/Release-v2.6.0-6366f1?style=flat-square)
 
-Non-blocking Cloudflare edge cache purge engine with async WP-Cron URL batching, masked API token storage, smart CDN-Cache-Control & header probe.
+Non-blocking Cloudflare edge purge queue with upgrader auto-purge, 25-entry purge URL history, masked token security & JSON blueprint export/import.
 
-- **Direct WordPress Install ZIP (v2.5.0):** [eosite-edgepurge-for-cloudflare.zip](https://github.com/shoyebjhd/eosite-cloudflare-edge-sync/releases/latest/download/eosite-edgepurge-for-cloudflare.zip)
+- **Direct WordPress Install ZIP (v2.6.0):** [eosite-edgepurge-for-cloudflare.zip](https://github.com/shoyebjhd/eosite-cloudflare-edge-sync/releases/latest/download/eosite-edgepurge-for-cloudflare.zip)
+- **Try Live in Browser (WordPress Playground):** [Launch Interactive Demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shoyebjhd/eosite-cloudflare-edge-sync/main/.wordpress-org/blueprints/blueprint.json)
 - **EOSITE Open-Source Hub & Companion Tools:** [https://eosite.com/open-source/#eosite-edgepurge-for-cloudflare](https://eosite.com/open-source/#eosite-edgepurge-for-cloudflare)
 - **Plugin Slug / Text Domain:** `eosite-edgepurge-for-cloudflare`
 - **Author:** [Abdullah Al Shoyeb](https://eosite.com/about/) (`@abdullahalshoyeb` / `@shoyebjhd`)
 
-## Highlights in v2.5.0
+## Highlights in v2.6.0
 
+- New in v2.6.0: **25-Entry Purge URL History Ring**, **Auto-Purge on Theme & Plugin Updates** (`upgrader_process_complete`), and token-safe **JSON Blueprint Export/Import**
 - Non-blocking deduplicated WP-Cron Cloudflare purge queue chunked cleanly to 30 URLs per API call
-- Masked scoped Cloudflare API v4 Bearer token security (`wp-config.php` constants supported), live Token Verify, and `CF-Cache-Status` Header Probe
-- Smart `CDN-Cache-Control` TTL headers with automatic `no-store` bypass for logged-in editors and WooCommerce carts/checkouts
+- Masked scoped API v4 Bearer token security (`wp-config.php` constants supported), live Token Verify, `CF-Cache-Status` Probe, and `CDN-Cache-Control`
 - WordPress 7.1 + PHP 8.3 verified: 0 PCP errors, 0 warnings
 
 ## Quick Installation
